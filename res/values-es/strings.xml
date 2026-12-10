@@ -15,10 +15,10 @@
 -->
 <resources>
     <string name="app_name">AxDiagnostics</string>
-    <string name="action_disable">Disable</string>
-    <string name="action_enable">Enable Diagnostics</string>
-    <string name="disabled_message">Monitoring is disabled to avoid battery drain.\nEnable only when actively debugging.</string>
-    <string name="action_start">Start</string>
+    <string name="action_disable">Deshabilitar</string>
+    <string name="action_enable">Habilitar diagnósticos</string>
+    <string name="disabled_message">La monitorización está desactivada para evitar el agotamiento de la batería.\nActivarla solo cuando se esté depurando activamente.</string>
+    <string name="action_start">Iniciar</string>
     <string name="action_stop">Stop</string>
     <string name="action_export">Export</string>
     <string name="action_export_report">Export Report</string>
