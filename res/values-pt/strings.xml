@@ -88,7 +88,7 @@
     <string name="col_cpu_percent" formatted="false">CPU%</string>
     <string name="col_rss">RSS</string>
     <string name="col_type">Tipo</string>
-    <string name="col_mem">Mem</string>
+    <string name="col_mem">Memória</string>
     <string name="col_thr">Qui</string>
     <string name="col_state">Estado</string>
     <string name="col_device">Dispositivo</string>
@@ -163,9 +163,9 @@
     <string name="label_consumed">Consumido</string>
     <string name="label_avg_current">Corrente Média</string>
     <string name="label_rate">Classificar</string>
-    <string name="cpu_usage">CPU Usage</string>
-    <string name="cpu_usage_history">CPU Usage History</string>
-    <string name="cpu_usage_breakdown">CPU Usage Breakdown</string>
+    <string name="cpu_usage">Uso de CPU</string>
+    <string name="cpu_usage_history">Histórico de uso de CPU</string>
+    <string name="cpu_usage_breakdown">Detalhamento do uso da CPU</string>
     <string name="cpu_load_1min_detail">1 min load %1$.2f</string>
     <string name="cpu_load_avg">Carga Média</string>
     <string name="cpu_per_core">Per-Core</string>
@@ -239,17 +239,17 @@
     <string name="label_growth">Growth</string>
     <string name="label_growth_rate">Growth Rate</string>
     <string name="label_monotonic">Monotonic</string>
-    <string name="label_confidence">Confidence</string>
-    <string name="regress_title">Regression Tracker</string>
-    <string name="regress_alerts">Alerts</string>
-    <string name="regress_tracked">Tracked Processes</string>
+    <string name="label_confidence">Confiança</string>
+    <string name="regress_title">Rastreador de Regressão</string>
+    <string name="regress_alerts">Alertas</string>
+    <string name="regress_tracked">Processos Rastreados</string>
     <string name="regress_intro_body" formatted="false">Monitors all processes over time and flags:\n  - CPU spikes (&gt;40% sudden jump)\n  - Sustained CPU (&gt;15% for 10+ samples)\n  - Memory leaks (steady RSS growth &gt;20%)\n  - Memory spikes (+50MB sudden jump)\n  - Thread growth (+10 threads)\n\nTap Start to begin recording. Let it run for\na few minutes while reproducing the issue.</string>
     <string name="label_current_cpu">Current CPU</string>
     <string name="label_avg_cpu">Average CPU</string>
-    <string name="label_peak_cpu">Peak CPU</string>
-    <string name="label_avg_rss">Average RSS</string>
-    <string name="label_threads_current">Threads (current)</string>
-    <string name="label_threads_first">Threads (first)</string>
+    <string name="label_peak_cpu">Pico de CPU</string>
+    <string name="label_avg_rss">RSS Médio</string>
+    <string name="label_threads_current">Tópicos (atual)</string>
+    <string name="label_threads_first">Tópicos (primeiro)</string>
     <string name="ss_not_found">Could not find system_server process</string>
     <string name="ss_pressure">System Pressure</string>
     <string name="ss_binder">Binder</string>
