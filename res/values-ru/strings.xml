@@ -35,7 +35,7 @@
     <string name="common_on">ВКЛ</string>
     <string name="common_off">ВЫКЛ</string>
     <string name="common_unavailable">недоступно</string>
-    <string name="common_collecting">Сбор</string>
+    <string name="common_collecting">Сбор...</string>
     <string name="screen_on">Экран включен</string>
     <string name="screen_off">Экран выключен</string>
     <string name="monitor_service_starting">Сбор данных об батареи…</string>
