@@ -30,8 +30,8 @@
     <string name="toast_saved">Enregistré : %1$s</string>
     <string name="toast_report_saved">Rapport enregistré : %1$s</string>
     <string name="how_to_use">Comment utiliser</string>
-    <string name="common_yes">Yes</string>
-    <string name="common_no">No</string>
+    <string name="common_yes">Oui</string>
+    <string name="common_no">Non</string>
     <string name="common_on">ALLUMÉ</string>
     <string name="common_off">ÉTEINT</string>
     <string name="common_unavailable">indisponible</string>
@@ -66,7 +66,7 @@
     <string name="tab_memory">Mémoire</string>
     <string name="tab_battery">Batterie</string>
     <string name="tab_thermal">Températures</string>
-    <string name="tab_more">More</string>
+    <string name="tab_more">Plus</string>
     <string name="label_cpu">Processeur</string>
     <string name="label_memory">Mémoire</string>
     <string name="label_storage">Stockage</string>
