@@ -64,7 +64,7 @@
     <string name="tab_apps">Apps</string>
     <string name="tab_cpu">Processeur</string>
     <string name="tab_memory">Mémoire</string>
-    <string name="tab_battery">Battery</string>
+    <string name="tab_battery">Batterie</string>
     <string name="tab_thermal">Températures</string>
     <string name="tab_more">More</string>
     <string name="label_cpu">Processeur</string>
@@ -124,7 +124,7 @@
     <string name="label_top_memory">Top Memory</string>
     <string name="label_thermal">Températures</string>
     <string name="label_io">I/O</string>
-    <string name="label_battery">Battery</string>
+    <string name="label_battery">Batterie</string>
     <string name="label_drain_rate">Drain Rate</string>
     <string name="label_device">Appareil</string>
     <string name="label_android">Android</string>
@@ -321,6 +321,6 @@
     <string name="monitor_service_active_minimal">Monitoring system health in the background</string>
     <string name="more_notification_stats">Notification Battery Stats</string>
     <string name="more_notification_stats_desc">Show detailed battery, current, and drainage stats inside the notification panel</string>
-    <string name="common_enabled">Enabled</string>
+    <string name="common_enabled">Activé</string>
     <string name="common_disabled">Désactivé</string>
 </resources>
