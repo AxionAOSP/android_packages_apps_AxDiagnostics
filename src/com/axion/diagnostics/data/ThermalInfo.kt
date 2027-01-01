@@ -17,6 +17,7 @@
 package com.axion.diagnostics.data
 
 import java.io.File
+import java.util.Locale
 
 data class ThermalZone(
     val name: String,
@@ -47,17 +48,23 @@ data class ThermalSnapshot(
 object ThermalCollector {
 
     fun collect(): ThermalSnapshot {
-        val zones = mutableListOf<ThermalZone>()
         var thermalDir = File("/sys/class/thermal/")
         if (!thermalDir.exists() || thermalDir.listFiles()?.isEmpty() == true) {
             thermalDir = File("/sys/devices/virtual/thermal/")
         }
+        return collectFrom(thermalDir)
+    }
+
+    internal fun collectFrom(thermalDir: File): ThermalSnapshot {
+        val zones = mutableListOf<ThermalZone>()
 
         if (thermalDir.exists()) {
             thermalDir.listFiles()?.filter { it.name.startsWith("thermal_zone") }?.sortedBy {
                 it.name.removePrefix("thermal_zone").toIntOrNull() ?: 0
             }?.forEach { zoneDir ->
                 val type = readFileText(File(zoneDir, "type"))
+                if (isNonTemperatureThermalZone(type)) return@forEach
+
                 val temp = readFileText(File(zoneDir, "temp")).toLongOrNull() ?: 0L
                 // Support both millidegrees (standard, e.g. 43000) and degrees (legacy, e.g. 43)
                 val tempC = if (kotlin.math.abs(temp) > 200L) temp / 1000f else temp.toFloat()
@@ -102,3 +109,28 @@ object ThermalCollector {
     private fun readFileText(file: File): String =
         runCatching { file.readText().trim() }.getOrDefault("")
 }
+
+// Kernel drivers such as QCOM BCL/PMIC5 and Pixel/Exynos OCP expose current (mA),
+// voltage (mV), battery SoC (%), or synthetic mitigation thresholds under
+// /sys/class/thermal/. Their readings are not temperatures and can trigger false
+// overheating alerts (e.g. pm8150b-ibat-lvl0 reporting 80 mA as 80°C).
+internal fun isNonTemperatureThermalZone(type: String): Boolean {
+    val normalized = type.trim().lowercase(Locale.US)
+    if (normalized.isEmpty()) return true
+    if (normalized in NON_TEMPERATURE_EXACT_TYPES) return true
+
+    val tokens = normalized.split(*ZONE_TOKEN_DELIMITERS).filter { it.isNotEmpty() }
+    if (tokens.any { it in TEMPERATURE_HINT_TOKENS }) return false
+    if ("limits" in tokens && "dcvs" in tokens) return true
+
+    return tokens.any { token ->
+        token in NON_TEMPERATURE_TOKENS ||
+            NON_TEMPERATURE_TOKEN_PREFIXES.any { token.startsWith(it) }
+    }
+}
+
+private val ZONE_TOKEN_DELIMITERS = charArrayOf('-', '_', ' ', '/')
+private val TEMPERATURE_HINT_TOKENS = setOf("therm", "thermal", "temp", "tsens", "tz")
+private val NON_TEMPERATURE_EXACT_TYPES = setOf("soc", "socd", "smpl_gm")
+private val NON_TEMPERATURE_TOKENS = setOf("ibat", "vbat", "vph", "bcl", "lbat", "lmh", "ocp")
+private val NON_TEMPERATURE_TOKEN_PREFIXES = listOf("vdroop")
