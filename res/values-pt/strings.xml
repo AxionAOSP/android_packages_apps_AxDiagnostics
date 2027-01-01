@@ -168,9 +168,9 @@
     <string name="cpu_usage_breakdown">Detalhamento do uso da CPU</string>
     <string name="cpu_load_1min_detail">1 min load %1$.2f</string>
     <string name="cpu_load_avg">Carga Média</string>
-    <string name="cpu_per_core">Per-Core</string>
-    <string name="cpu_freq_gov">Frequency &amp; Governor</string>
-    <string name="cpu_top_processes">Top Processes by CPU</string>
+    <string name="cpu_per_core">Per-Núcleo</string>
+    <string name="cpu_freq_gov">Frequência &amp; Governador</string>
+    <string name="cpu_top_processes">Processos principais por CPU</string>
     <string name="cpu_offline">desconectado</string>
     <string name="label_user">Usuário</string>
     <string name="label_system">Sistema</string>
@@ -309,7 +309,7 @@
     <string name="tab_gpu">GPU</string>
     <string name="gpu_usage">Uso de GPU</string>
     <string name="gpu_usage_history">Histórico de uso GPU</string>
-    <string name="gpu_freq_gov">Frequency &amp; Governor</string>
+    <string name="gpu_freq_gov">Frequência &amp; Governador</string>
     <string name="gpu_clock_current">Frequência atual</string>
     <string name="gpu_clock_min">Frequência mínima</string>
     <string name="gpu_clock_max">Frequência máxima</string>
